@@ -99,19 +99,31 @@ export default function handler(request: Request) {
                 {metadata.description}
               </div>
             </div>
-            <img
-              src={headshotUrl}
-              alt=""
-              width="210"
-              height="210"
+            <div
               style={{
+                display: "flex",
+                position: "relative",
+                width: "210px",
+                height: "210px",
                 borderRadius: "999px",
-                objectFit: "cover",
-                filter: "grayscale(25%)",
+                overflow: "hidden",
                 border: "4px solid #ffffff",
                 boxShadow: "0 12px 32px rgba(0, 0, 0, 0.12)",
               }}
-            />
+            >
+              <img
+                src={headshotUrl}
+                alt=""
+                width="280"
+                height="420"
+                style={{
+                  position: "absolute",
+                  left: "-35px",
+                  top: 0,
+                  filter: "grayscale(25%)",
+                }}
+              />
+            </div>
           </div>
 
           <div

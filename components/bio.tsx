@@ -85,7 +85,12 @@ export const Bio = (content: BioContent) => {
           priority
           unoptimized
           sizes="(max-width: 479px) 120px, 150px"
-          style={{ objectFit: "cover" }}
+          style={{
+            objectFit: "cover",
+            objectPosition: "50% 0%",
+            transform: "scale(1.333333)",
+            transformOrigin: "50% 0%",
+          }}
         />
       </Box>
     </Flex>
