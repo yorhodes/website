@@ -125,7 +125,7 @@ img { display: block; width: 100%; height: auto; border: 6px solid #fff1d2; marg
           <input id="code" aria-describedby="code-help" autocapitalize="none" autocomplete="off" spellcheck="false" required placeholder="xxxxxx-xx-x">
           <button>Unlock</button>
         </div>
-        <div id="code-help" class="gold">Hyphens optional</div>
+        <div id="code-help" class="gold">Hyphens added automatically</div>
         <div role="status"></div>
       </form>
       <div id="photos" hidden></div>
@@ -134,11 +134,22 @@ img { display: block; width: 100%; height: auto; border: 6px solid #fff1d2; marg
 </main>
 <script>
   const form = document.querySelector('form');
+  const input = form.querySelector('input');
+  const normalize = value => value.toLowerCase().replace(/[\s-]/g, '');
+  const format = value => normalize(value).replace(/^(.{6})(.{1,2})(.*)$/, (_, first, second, last) =>
+    first + '-' + second + (last ? '-' + last : '')
+  );
+
+  input.addEventListener('input', event => {
+    if (event.isComposing) return;
+    const caret = format(input.value.slice(0, input.selectionStart)).length;
+    input.value = format(input.value);
+    input.setSelectionRange(caret, caret);
+  });
   form.onsubmit = async event => {
     event.preventDefault();
     const message = form.querySelector('[role=status]');
-    const input = form.querySelector('input');
-    const code = input.value.toLowerCase().replace(/[\s-]/g, '');
+    const code = normalize(input.value);
     const button = form.querySelector('button');
     button.disabled = true;
     message.textContent = 'Opening photos…';
