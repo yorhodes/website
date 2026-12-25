@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#060c1d">
+<title>Merry Christmas ✦</title>
+<style>
+* { box-sizing: border-box }
+body {
+  margin: 0; color: #fff6df; background: #060c1d;
+  font: 18px Georgia, serif; text-align: center;
+}
+.sky {
+  position: fixed; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse at 50% 40%, #203657, #0b162f 53%, #040815);
+}
+canvas { width: 100%; height: 100% }
+main {
+  display: grid; place-items: center; min-height: 100vh; min-height: 100svh;
+  padding: 32px 18px;
+}
+section { width: min(100%, 430px) }
+.gold, a { color: #ffda90 }
+small, .label { font: 600 11px/1.5 Arial, sans-serif; text-transform: uppercase; letter-spacing: .23em }
+svg { display: block; width: 88%; margin: 0 auto; overflow: visible }
+h1 { margin: 0 0 32px; font-size: clamp(36px, 10vw, 52px); font-weight: normal; letter-spacing: -.04em }
+button {
+  cursor: pointer; color: #172137; background: linear-gradient(115deg,#efc16c,#ffebbc,#e9b965);
+  border: 1px solid #fff0bc; border-radius: 40px; padding: 17px 28px;
+  font: bold 16px Georgia, serif; box-shadow: 0 0 35px #f6ba4826;
+}
+button:hover { filter: brightness(1.1) }
+h2 {
+  margin: 24px 0 0; font: bold clamp(48px, 14vw, 76px)/1 Georgia, serif;
+  color: #ffd589; letter-spacing: -.045em;
+  background: linear-gradient(#fff3c9, #ffc760 68%, #c18a36);
+  background-clip: text; -webkit-text-fill-color: transparent;
+}
+.ticket {
+  margin: 32px auto; padding: 8px; color: #142039; background: #fff1d2;
+  border-radius: 10px; box-shadow: 0 16px 50px #02061188;
+  mask: radial-gradient(circle at left 50%, transparent 10px, black 11px)
+        left / 50.1% 100% no-repeat,
+        radial-gradient(circle at right 50%, transparent 10px, black 11px)
+        right / 50.1% 100% no-repeat;
+}
+.details { border: 1px solid #b89754; border-radius: 5px; padding: 26px 4px 22px }
+time { display: block; font-size: clamp(20px, 5.7vw, 27px); margin: 13px 0 8px }
+.venue { margin: 8px 0 0; font-size: 17px }
+.stub { border-top: 1px dashed #b89754; margin: 24px 10px 0; padding-top: 20px }
+a { font-size: 17px; text-underline-offset: 5px }
+#show:focus { outline: none }
+@media (prefers-reduced-motion: no-preference) {
+  #show { animation: reveal .7s ease-out }
+  .gift { animation: float 4s ease-in-out infinite }
+  @keyframes reveal { from { opacity: 0; transform: translateY(18px) } }
+  @keyframes float { 50% { transform: translateY(-6px) } }
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><canvas></canvas></div>
+<main>
+  <section id="wrap">
+    <small class="gold">December 25 &nbsp; ✦ &nbsp; 2026</small>
+    <svg viewBox="0 0 340 275" aria-hidden="true">
+      <defs>
+        <linearGradient id="foil" x2="1" y2=".4">
+          <stop stop-color="#bd8033"/><stop offset=".45" stop-color="#fff0b4"/><stop offset="1" stop-color="#d69c43"/>
+        </linearGradient>
+        <linearGradient id="paper" x2=".8" y2="1">
+          <stop stop-color="#cb3a4a"/><stop offset="1" stop-color="#660e2d"/>
+        </linearGradient>
+        <path id="star" d="M0 -16 Q1 -1 10 0 Q1 1 0 16 Q-1 1 -10 0 Q-1 -1 0 -16"/>
+      </defs>
+      <g fill="url(#foil)">
+        <use href="#star" x="63" y="110"/><use href="#star" x="259" y="65"/>
+        <use href="#star" x="282" y="192"/><use href="#star" x="99" y="224"/>
+      </g>
+      <g transform="rotate(-18 170 144)" stroke="#e8bb6b" fill="none">
+        <ellipse cx="170" cy="144" rx="151" ry="57" opacity=".55"/>
+        <circle cx="321" cy="144" r="4" fill="#ffe6a8"/>
+      </g>
+      <g class="gift">
+        <path fill="none" stroke="url(#foil)" stroke-width="10" d="M170 106C85 108 134 33 170 106C206 33 255 108 170 106Z"/>
+        <rect x="111" y="119" width="118" height="83" rx="5" fill="url(#paper)"/>
+        <rect x="111" y="127" width="118" height="8" fill="#410821" opacity=".5"/>
+        <rect x="103" y="103" width="134" height="25" rx="4" fill="url(#paper)"/>
+        <path fill="url(#foil)" d="M159 103h22v99h-22z"/>
+        <g fill="#fbd598">
+          <use href="#star" transform="translate(136 157) scale(.52)"/>
+          <use href="#star" transform="translate(208 178) scale(.45)"/>
+          <use href="#star" transform="translate(198 147) scale(.29)"/>
+          <use href="#star" transform="translate(125 184) scale(.24)"/>
+        </g>
+      </g>
+    </svg>
+    <h1>Merry Christmas</h1>
+    <button type="button">Unwrap your present &nbsp; ✦</button>
+  </section>
+  <section id="show" hidden tabindex="-1" aria-labelledby="title">
+    <small class="gold">✦ &nbsp; We’re going to Broadway &nbsp; ✦</small>
+    <h2 id="title">GALILEO</h2>
+    <small class="gold">A New Musical</small>
+    <div class="ticket">
+      <div class="details">
+        <div class="label">Sunday matinee</div>
+        <time datetime="2027-01-10T15:00:00-05:00">January 10, 2027 · 3:00 PM</time>
+        <p class="venue">Shubert Theatre · New York City</p>
+        <div class="stub label">Admit two &nbsp; ✦ &nbsp; Orchestra</div>
+      </div>
+    </div>
+    <a href="https://galileomusical.com/" rel="noreferrer">Explore the musical ↗</a>
+  </section>
+</main>
+<script>
+  document.querySelector('button').onclick = () => {
+    document.querySelector('#wrap').hidden = true;
+    const show = document.querySelector('#show');
+    show.hidden = false;
+    show.focus();
+  };
+
+  const canvas = document.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  function stars() {
+    const scale = Math.min(devicePixelRatio, 2);
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = w * scale;
+    canvas.height = h * scale;
+    ctx.scale(scale, scale);
+    for (let i = 0; i < w * h / 620; i++) {
+      ctx.fillStyle = i % 4 ? '#d4e8ff' : '#ffe3a4';
+      ctx.globalAlpha = .2 + Math.random() * .75;
+      ctx.beginPath();
+      ctx.arc(Math.random() * w, Math.random() * h, .3 + Math.random() ** 5 * 1.15, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+  }
+  stars();
+  addEventListener('resize', stars);
+</script>
+</body>
+</html>
