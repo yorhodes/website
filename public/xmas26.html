@@ -122,15 +122,13 @@ img { display: block; width: 100%; height: auto; border: 6px solid #fff1d2; marg
       <form>
         <label for="code">Enter the code from your card to see our photos</label>
         <div class="entry">
-          <input id="code" autocapitalize="none" autocomplete="off" spellcheck="false" required placeholder="xxxxxx-xx-x">
+          <input id="code" aria-describedby="code-help" autocapitalize="none" autocomplete="off" spellcheck="false" required placeholder="xxxxxx-xx-x">
           <button>Unlock</button>
         </div>
+        <div id="code-help" class="gold">Hyphens optional</div>
         <div role="status"></div>
       </form>
-      <div id="photos" hidden>
-        <img alt="In matching Knicks jerseys" width="1080" height="1440">
-        <img alt="Together on a New York street" width="1080" height="1440">
-      </div>
+      <div id="photos" hidden></div>
     </aside>
   </section>
 </main>
@@ -161,13 +159,17 @@ img { display: block; width: 100%; height: auto; border: 6px solid #fff1d2; marg
       );
       const photos = JSON.parse(new TextDecoder().decode(plain));
       const gallery = document.querySelector('#photos');
-      gallery.querySelectorAll('img').forEach((img, i) => {
-        img.src = 'data:image/webp;base64,' + photos[i];
-      });
+      gallery.replaceChildren(...photos.map(({ alt, src }) => {
+        const image = new Image();
+        image.alt = alt;
+        image.src = 'data:image/webp;base64,' + src;
+        return image;
+      }));
+      await Promise.all(Array.from(gallery.children, image => image.decode()));
       input.value = '';
       form.hidden = true;
       gallery.hidden = false;
-      gallery.scrollIntoView({ block: 'nearest' });
+      gallery.scrollIntoView({ block: 'start' });
     } catch (error) {
       message.textContent = error.name === 'OperationError'
         ? 'Check the code on your card and try again.'
