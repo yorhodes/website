@@ -51,6 +51,11 @@ time { display: block; font-size: clamp(20px, 5.7vw, 27px); margin: 13px 0 8px }
 .venue { margin: 8px 0 0; font-size: 17px }
 .stub { border-top: 1px dashed #b89754; margin: 24px 10px 0; padding-top: 20px }
 a { font-size: 17px; text-underline-offset: 5px }
+aside { margin-top: 32px; border-top: 1px solid #ffda9044; padding-top: 24px; font-size: 16px }
+.entry { margin: 14px auto 10px; display: flex; justify-content: center; gap: 8px }
+input { min-width: 0; width: 180px; font: 16px monospace; padding: 10px 14px; border-radius: 24px; color: white; background: #060c1d; border: 1px solid #ffda9099 }
+.entry button { padding: 12px 20px }
+img { display: block; width: 100%; height: auto; border: 6px solid #fff1d2; margin: 0 auto 18px }
 #show:focus { outline: none }
 @media (prefers-reduced-motion: no-preference) {
   #show { animation: reveal .7s ease-out }
@@ -113,9 +118,65 @@ a { font-size: 17px; text-underline-offset: 5px }
       </div>
     </div>
     <a href="https://galileomusical.com/" rel="noreferrer">Explore the musical ↗</a>
+    <aside>
+      <form>
+        <label for="code">Enter the code from your card to see our photos</label>
+        <div class="entry">
+          <input id="code" autocapitalize="none" autocomplete="off" spellcheck="false" required placeholder="xxxx-xxxx-xxxx">
+          <button>Unlock</button>
+        </div>
+        <div role="status"></div>
+      </form>
+      <div id="photos" hidden>
+        <img alt="In matching Knicks jerseys" width="1080" height="1440">
+        <img alt="Together on a New York street" width="1080" height="1440">
+      </div>
+    </aside>
   </section>
 </main>
 <script>
+  const form = document.querySelector('form');
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const message = form.querySelector('[role=status]');
+    const input = form.querySelector('input');
+    const code = input.value.toLowerCase().replace(/[\s-]/g, '');
+    const button = form.querySelector('button');
+    button.disabled = true;
+    message.textContent = 'Opening photos…';
+    try {
+      const response = await fetch('/xmas26.bin');
+      if (!response.ok) throw new Error();
+      // The file starts with a 16-byte salt and a 12-byte AES-GCM nonce.
+      const file = new Uint8Array(await response.arrayBuffer());
+      const material = await crypto.subtle.importKey(
+        'raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']
+      );
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: file.slice(0, 16), iterations: 600000, hash: 'SHA-256' },
+        material, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+      );
+      const plain = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: file.slice(16, 28) }, key, file.slice(28)
+      );
+      const photos = JSON.parse(new TextDecoder().decode(plain));
+      const gallery = document.querySelector('#photos');
+      gallery.querySelectorAll('img').forEach((img, i) => {
+        img.src = 'data:image/webp;base64,' + photos[i];
+      });
+      input.value = '';
+      form.hidden = true;
+      gallery.hidden = false;
+      gallery.scrollIntoView({ block: 'nearest' });
+    } catch (error) {
+      message.textContent = error.name === 'OperationError'
+        ? 'Check the code on your card and try again.'
+        : 'Couldn’t load the photos. Please try again.';
+      input.select();
+    } finally {
+      button.disabled = false;
+    }
+  };
   document.querySelector('button').onclick = () => {
     document.querySelector('#wrap').hidden = true;
     const show = document.querySelector('#show');
